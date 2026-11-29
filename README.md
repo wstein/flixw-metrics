@@ -10,13 +10,16 @@ your code with the exact compiler your project already pinned.
 ## Install
 
 ```console
-./flixw plugin install metrics 0.6.0 \
-  https://github.com/wstein/flixw-metrics/releases/download/v0.6.0/plugin.jar \
-  --sha256 ca608b6d6765280a0dd799224ba8a1c0a4fb5bdc7f13b91928133229fc5c385a
+metrics_sha256=$(curl -fsSL https://github.com/wstein/flixw-metrics/releases/download/v0.7.0/SHA256SUMS | awk '$2 == "plugin.jar" {print $1}')
+./flixw plugin install metrics 0.7.0 \
+  https://github.com/wstein/flixw-metrics/releases/download/v0.7.0/plugin.jar \
+  --sha256 "$metrics_sha256"
 ```
 
-That digest is published here, not taken from the download, which is the point of passing
-it: flixw re-checks those exact bytes on **every** run, not only at install.
+The 0.7.0 installation example names the planned release asset; publication is pending.
+
+The example reads the digest for `plugin.jar` from the release's `SHA256SUMS`. flixw re-checks
+those exact bytes on **every** run, not only at install.
 
 Needs flixw 0.25.10 or newer, and a project with a pinned compiler.
 
@@ -411,14 +414,14 @@ sources):
 | --- | --- |
 | 0.60.0, 0.61.0, 0.65.0, 0.66.1, 0.67.1, 0.67.2, 0.68.0, 0.75.2, 0.75.3, 0.76.0 | 0.3.0 |
 | 0.76.1 | 0.5.0 |
-| 0.77.0 | 0.6.0, the release installed above |
-| 0.78.0, 0.79.0, 0.80.0, 0.81.0 | not yet released: the release after 0.6.0 |
+| 0.77.0 | 0.6.0 |
+| 0.78.0, 0.79.0, 0.80.0, 0.81.0 | 0.7.0 (release preparation; publication pending) |
 
 Plugin 0.2.0 already ran on Flix 0.75.3, its pin, but listed only "0.75.x". Plugin 0.6.0 does not
 list Flix 0.78.0, 0.79.0, 0.80.0 or 0.81.0. It has no unknown-release warning and no `Flix0761Adapter` position
 compensation for 0.79.0, and it has not been tested on those releases. Everything below
 that mentions 0.78.0, 0.79.0, 0.80.0, 0.81.0, the warning or the position compensation describes the repository
-head, not 0.6.0.
+head and the prepared 0.7.0 release, not 0.6.0.
 
 The plugin's own version follows its independent SemVer lifecycle because analyzer behavior,
 rules, formats, and schemas do not share the compiler's release cadence. The engine reads the
