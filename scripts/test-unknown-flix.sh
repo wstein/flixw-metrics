@@ -101,7 +101,7 @@ for run in newer-report newer-cached; do
     || fail "the renamed 0.79.0 jar did not produce the sample report ($run)"
   [ "$(grep -c '^metrics: warning: ' "$scratch/$run/stderr.txt")" -eq 1 ] \
     || fail "an unrecorded release must produce exactly one warning ($run)"
-  grep -q '^metrics: warning: Flix 0\.81\.0 ' "$scratch/$run/stderr.txt" \
+  grep -q '^metrics: warning: Flix 0\.82\.0 ' "$scratch/$run/stderr.txt" \
     || fail "the warning does not name the release ($run)"
   grep -q 'flix-bridge/docs/compatibility' "$scratch/$run/stderr.txt" \
     || fail "the warning does not point to the compatibility checkpoints ($run)"
@@ -131,7 +131,7 @@ announced=0.82.0
 plugin announced-newer "$scratch/verified/flix.jar" report --format json \
   --output "$scratch/announced-newer/report.json"
 [ "$status" -eq 0 ] || fail "report failed for flix.jar with an announced unrecorded release (exit $status)"
-grep -q '^metrics: warning: Flix 0\.81\.0 has no compatibility checkpoint' "$scratch/announced-newer/stderr.txt" \
+grep -q '^metrics: warning: Flix 0\.82\.0 has no compatibility checkpoint' "$scratch/announced-newer/stderr.txt" \
   || fail "an unrecorded release announced for flix.jar is not named in the warning"
 announced=
 plugin unannounced "$scratch/verified/flix.jar" report --format json \
