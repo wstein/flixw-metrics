@@ -84,7 +84,7 @@ independently, so the two can't drift apart.
   the real-compiler fixture, integration tests, the 0.59.0/0.60.0 AST boundary, and the known
   incompatible 0.66.0 runtime artifact. It also verifies packaged operation on every verified
   release. `scripts/test-flix-sample.sh` compares the
-  totals and one definition position of a sample project on the 0.78.0 and 0.79.0 jars with
+  totals and one definition position of a sample project on the 0.78.0, 0.79.0 and 0.81.0 jars with
   golden files, and `scripts/test-unknown-flix.sh` pins the warning for a Flix release without
   a checkpoint. A compiler jar named `flix.jar`, such as the pin in `plugin/lib`, has no readable
   version in its name; the plugin takes the version from `FLIXW_COMPILER_VERSION`, which flixw sets,

@@ -18,7 +18,7 @@ root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd -P)
 sample=$root/plugin/test/fixtures/release-sample
 golden=$root/plugin/test/golden
 lib=$root/plugin/lib
-versions="0.78.0 0.79.0"
+versions="0.78.0 0.79.0 0.81.0"
 
 for command in curl java jq diff; do
   command -v "$command" >/dev/null 2>&1 || {
