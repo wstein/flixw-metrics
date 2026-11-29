@@ -47,9 +47,9 @@ which keys the cache before any adapter is loaded, derives the same family from 
 `Flix0661Adapter`; Flix 0.67.2 via
 `Flix0672Adapter`; Flix 0.68.0 and 0.75.2 via
 `Flix0680Adapter`; Flix 0.75.3 and 0.76.0 via `Flix0753Adapter`; and Flix 0.76.1 through 0.79.0 via
-`Flix0761Adapter`; and Flix 0.80.0 via `Flix0800Adapter`.** Each suffix names the oldest
+`Flix0761Adapter`; and Flix 0.80.0 and 0.81.0 via `Flix0800Adapter`.** Each suffix names the oldest
 verified release in its family, not a closed range or the current compiler pin. The investigation supporting each release
-is recorded in the SDK under [`flix-bridge/docs/compatibility`](https://github.com/wstein/flixw-plugin-sdk/blob/ac1392d8c1db1f2f13f90f2df6942599a88e311a/flix-bridge/docs/compatibility/README.md).
+is recorded in the SDK under [`flix-bridge/docs/compatibility`](https://github.com/wstein/flixw-plugin-sdk/blob/93cb81d51a36e09471a1624b099f34020be5f941/flix-bridge/docs/compatibility/README.md).
 
 ### Adapters are selected by linkage, not by version string
 
@@ -129,7 +129,7 @@ The list of verified releases has one source, `versions.json` in the SDK's `flix
 the two rejected releases, 0.59.0 and 0.66.0. The packaged plugin reads it, `scripts/fetch-flix.sh`
 fetches and checks the jars from it, and `test-compiler-compatibility.sh` fails unless every verified
 release has a packaged integration checkpoint and every checkpoint is verified. The evidence per
-release is the matrix in the SDK's [compatibility records](https://github.com/wstein/flixw-plugin-sdk/blob/ac1392d8c1db1f2f13f90f2df6942599a88e311a/flix-bridge/docs/compatibility/README.md). Other documents link to these two for
+release is the matrix in the SDK's [compatibility records](https://github.com/wstein/flixw-plugin-sdk/blob/93cb81d51a36e09471a1624b099f34020be5f941/flix-bridge/docs/compatibility/README.md). Other documents link to these two for
 the complete list.
 
 ### What a compiler jar gets
@@ -140,7 +140,7 @@ that is unset or not a release number it reads the compiler jar's file name: `fl
 (`VersionData.flixVersion` in the SDK). A jar renamed to claim another release, or a
 `FLIXW_COMPILER_VERSION` that claims one, is judged by that claim; the contents are still judged by
 the gate. `scripts/test-unknown-flix.sh` covers rows 1, 2 and 5 with
-the 0.79.0 jar under its own name, copied to `flix-0.81.0.jar`, and with a stub jar. Row 3 is covered
+the 0.79.0 jar under its own name, copied to `flix-0.82.0.jar`, and with a stub jar. Row 3 is covered
 as a name check in `CompilerVersionsTest.java` (`flix.jar`, `flix-0.79.0-rc1.jar`, an upper-case
 digest suffix) and, for `flix.jar` with and without an announced version, by
 `scripts/test-unknown-flix.sh`; rows 4 and 6 are not in the suite.
@@ -164,8 +164,8 @@ Both warnings, verbatim, as the plugin prints them (the version and the newest v
 come from the list and change with it):
 
 ```text
-metrics: warning: Flix 0.81.0 has no compatibility checkpoint (newest verified: 0.80.0); results are not verified for it, see flix-bridge/docs/compatibility
-metrics: warning: cannot read the Flix version from the compiler jar name flix.jar; this release has no compatibility checkpoint (newest verified: 0.80.0), see flix-bridge/docs/compatibility
+metrics: warning: Flix 0.82.0 has no compatibility checkpoint (newest verified: 0.81.0); results are not verified for it, see flix-bridge/docs/compatibility
+metrics: warning: cannot read the Flix version from the compiler jar name flix.jar; this release has no compatibility checkpoint (newest verified: 0.81.0), see flix-bridge/docs/compatibility
 ```
 
 Source: `VersionData.java` in the SDK, called by `CompilerFacade.warning`. Each warning is a single line.
@@ -604,3 +604,15 @@ symbols are skipped (`:588-589`). An unfamiliar node is therefore traversed rath
 compiler that adds a construct still has its contents measured, and the construct itself is not
 classified until the adapter learns it. The walk uses no reflection; the reflective walk by simple
 class name described in [Why the engine is Scala](#why-the-engine-is-scala) is gone.
+
+### Flix 0.81.0 checkpoint
+
+Flix 0.81.0 uses the existing `flix0800` adapter. The SDK accepts its renamed
+`dev.flix.runtime.Host` runtime boundary while retaining the rejected 0.66.0 check.
+The semantic fixture runs on both 0.80.0 and 0.81.0; the latter expects four Prelude
+type aliases instead of two. Packaged integration, definition spans and release-sample
+totals and positions include the real, digest-verified 0.81.0 artifact.
+`test-unknown-flix.sh` uses the synthetic 0.82.0 filename for the unknown-release policy.
+
+New upstream `val` declarations are not yet implemented by the compiler type checker;
+this checkpoint makes no claim about measuring their initializers.

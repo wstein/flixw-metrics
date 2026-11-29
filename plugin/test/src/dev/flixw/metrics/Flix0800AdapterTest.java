@@ -14,6 +14,7 @@ public final class Flix0800AdapterTest {
     private Flix0800AdapterTest() { }
 
     public static void main(String[] args) throws Exception {
+        int expectedPreludeAliases = args.length > 1 ? Integer.parseInt(args[1]) : 2;
         CommentKindChecks.verify(new Flix0800Adapter(), Path.of(args[0]));
         Path project = copyFixture(Path.of(args[0]));
         try {
@@ -100,7 +101,7 @@ public final class Flix0800AdapterTest {
             require(!prelude.defs().isEmpty(), "an exact compiler source can be calibrated");
             require(prelude.defs().stream().allMatch(d -> d.file().endsWith("Prelude.flix")),
                 "compiler-source calibration does not leak other library definitions");
-            require(prelude.effects() == 3 && prelude.enums() == 6 && prelude.typeAliases() == 2,
+            require(prelude.effects() == 3 && prelude.enums() == 6 && prelude.typeAliases() == expectedPreludeAliases,
                 "Prelude declarations cross the compiler adapter boundary");
 
             Files.writeString(project.resolve("src/PolymorphicEffects.flix"), """
