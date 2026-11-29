@@ -14,7 +14,8 @@ public final class Flix0800AdapterTest {
     private Flix0800AdapterTest() { }
 
     public static void main(String[] args) throws Exception {
-        int expectedPreludeAliases = args.length > 1 ? Integer.parseInt(args[1]) : 2;
+        boolean flix0810 = args.length > 1 && args[1].equals("0.81.0");
+        int expectedPreludeAliases = flix0810 ? 4 : 2;
         CommentKindChecks.verify(new Flix0800Adapter(), Path.of(args[0]));
         Path project = copyFixture(Path.of(args[0]));
         try {
@@ -104,7 +105,7 @@ public final class Flix0800AdapterTest {
             require(prelude.effects() == 3 && prelude.enums() == 6 && prelude.typeAliases() == expectedPreludeAliases,
                 "Prelude declarations cross the compiler adapter boundary");
 
-            Files.writeString(project.resolve("src/PolymorphicEffects.flix"), """
+            String polymorphicFixture = """
                 eff Inner[a] {
                     def touch(x: a): Unit
                 }
@@ -123,7 +124,20 @@ public final class Flix0800AdapterTest {
 
                 def genericEffect[a: Type](x: a): Unit \\ Outer[Inner[a]] =
                     Outer.perform(_ -> Inner.touch(x))
-                """);
+                """;
+            if (flix0810) {
+                // Since 0.81, effect parameters must have kind Type. Keep the same
+                // nested rendered argument and polymorphism assertions using a value type.
+                polymorphicFixture = polymorphicFixture
+                    .replace("eff Inner[a] {\n    def touch(x: a): Unit\n}",
+                        "enum Inner[a] {\n    case Inner(a)\n}")
+                    .replace("eff Outer[e: Eff]", "eff Outer[e: Type]")
+                    .replace("def perform(f: Unit -> Unit \\ e): Unit", "def perform(x: e): Unit")
+                    .replace("_ -> Inner.touch(1)", "Inner.Inner(1)")
+                    .replace("_ -> Inner.touch(\"value\")", "Inner.Inner(\"value\")")
+                    .replace("_ -> Inner.touch(x)", "Inner.Inner(x)");
+            }
+            Files.writeString(project.resolve("src/PolymorphicEffects.flix"), polymorphicFixture);
             Model polymorphic = new Flix0800Adapter().measure(project);
             DefInfo firstEffect = definition(polymorphic, "polymorphicEffect");
             DefInfo secondEffect = definition(polymorphic, "otherPolymorphicEffect");

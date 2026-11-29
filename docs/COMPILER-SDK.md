@@ -610,9 +610,17 @@ class name described in [Why the engine is Scala](#why-the-engine-is-scala) is g
 Flix 0.81.0 uses the existing `flix0800` adapter. The SDK accepts its renamed
 `dev.flix.runtime.Host` runtime boundary while retaining the rejected 0.66.0 check.
 The semantic fixture runs on both 0.80.0 and 0.81.0; the latter expects four Prelude
-type aliases instead of two. Packaged integration, definition spans and release-sample
+type aliases instead of two. Its nested effect-argument fixture uses a value type
+because 0.81.0 restricts effect parameters to kind `Type`; the 0.80.0 run retains
+the earlier effect-kind fixture and the same measurement assertions. Packaged integration, definition spans and release-sample
 totals and positions include the real, digest-verified 0.81.0 artifact.
 `test-unknown-flix.sh` uses the synthetic 0.82.0 filename for the unknown-release policy.
 
 New upstream `val` declarations are not yet implemented by the compiler type checker;
 this checkpoint makes no claim about measuring their initializers.
+
+A partial external corpus comparison ran `flix-semver2` at commit
+`4473950e945e61717000a87d83b94320d0e7e78b` with the existing
+`corpus-0.78.json` rewrite on both 0.80.0 and 0.81.0. Reports, including findings,
+were identical after removing compiler provenance. The remaining external corpus
+projects were not compared for this checkpoint.

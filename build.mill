@@ -237,7 +237,7 @@ object plugin extends ScalaModule {
         .call(stdout = os.Inherit, stderr = os.Inherit)
       val flix0810Compiler = moduleDir / os.up / os.up / "plugin" / "lib" / "flix-0.81.0.jar"
       os.proc("java", "-cp", cp + java.io.File.pathSeparator + flix0810Compiler,
-              "dev.flixw.metrics.Flix0800AdapterTest", fixture, "4")
+              "dev.flixw.metrics.Flix0800AdapterTest", fixture, "0.81.0")
         .call(stdout = os.Inherit, stderr = os.Inherit)
       os.proc("java", "-cp", integrationCp, "dev.flixw.metrics.DefinitionSpanTest")
         .call(stdout = os.Inherit, stderr = os.Inherit)
