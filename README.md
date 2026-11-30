@@ -16,7 +16,7 @@ metrics_sha256=$(curl -fsSL https://github.com/wstein/flixw-metrics/releases/dow
   --sha256 "$metrics_sha256"
 ```
 
-The 0.7.0 installation example names the planned release asset; publication is pending.
+The installation example uses the published [v0.7.0 release](https://github.com/wstein/flixw-metrics/releases/tag/v0.7.0).
 
 The example reads the digest for `plugin.jar` from the release's `SHA256SUMS`. flixw re-checks
 those exact bytes on **every** run, not only at install.
@@ -415,13 +415,13 @@ sources):
 | 0.60.0, 0.61.0, 0.65.0, 0.66.1, 0.67.1, 0.67.2, 0.68.0, 0.75.2, 0.75.3, 0.76.0 | 0.3.0 |
 | 0.76.1 | 0.5.0 |
 | 0.77.0 | 0.6.0 |
-| 0.78.0, 0.79.0, 0.80.0, 0.81.0 | 0.7.0 (release preparation; publication pending) |
+| 0.78.0, 0.79.0, 0.80.0, 0.81.0 | [0.7.0](https://github.com/wstein/flixw-metrics/releases/tag/v0.7.0) |
 
 Plugin 0.2.0 already ran on Flix 0.75.3, its pin, but listed only "0.75.x". Plugin 0.6.0 does not
 list Flix 0.78.0, 0.79.0, 0.80.0 or 0.81.0. It has no unknown-release warning and no `Flix0761Adapter` position
 compensation for 0.79.0, and it has not been tested on those releases. Everything below
 that mentions 0.78.0, 0.79.0, 0.80.0, 0.81.0, the warning or the position compensation describes the repository
-head and the prepared 0.7.0 release, not 0.6.0.
+head and the published 0.7.0 release, not 0.6.0.
 
 The plugin's own version follows its independent SemVer lifecycle because analyzer behavior,
 rules, formats, and schemas do not share the compiler's release cadence. The engine reads the
